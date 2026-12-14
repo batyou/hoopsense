@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "hoopsense"
 version = "0.1.0"
-description = "Tek sabit kameradan basketbol maçı skoru ve analizi"
+description = "Basketball score and match analysis from a single fixed camera"
 readme = "README.md"
 requires-python = ">=3.12"
 
