@@ -31,3 +31,9 @@ def test_player_rejects_number_out_of_range(number):
 @pytest.mark.parametrize("number", [0, 99])
 def test_player_accepts_edge_numbers(number):
     assert Player("Ali", number).number == number
+
+
+def test_player_is_exported_from_domain_package():
+    from hoopsense.domain import Player as ExportedPlayer
+
+    assert ExportedPlayer is Player
