@@ -20,3 +20,14 @@ def test_player_number_is_optional():
 def test_player_rejects_blank_name(name):
     with pytest.raises(ValueError):
         Player(name)
+
+
+@pytest.mark.parametrize("number", [-1, 100])
+def test_player_rejects_number_out_of_range(number):
+    with pytest.raises(ValueError):
+        Player("Ali", number)
+
+
+@pytest.mark.parametrize("number", [0, 99])
+def test_player_accepts_edge_numbers(number):
+    assert Player("Ali", number).number == number
