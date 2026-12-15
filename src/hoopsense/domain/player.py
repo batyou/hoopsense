@@ -14,3 +14,7 @@ class Player:
 
     name: str
     number: int | None = None
+
+    def __post_init__(self) -> None:
+        if not self.name.strip():
+            raise ValueError("Player name must not be blank.")
