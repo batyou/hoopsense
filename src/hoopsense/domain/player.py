@@ -19,7 +19,7 @@ class Player:
     number: str | None = None
 
     def __post_init__(self) -> None:
-        if not self.name.strip():
-            raise ValueError("Player name must not be blank.")
+        if not isinstance(self.name, str) or not self.name.strip():
+            raise ValueError("Player name must be non-blank text.")
         if self.number is not None and self.number not in VALID_JERSEY_NUMBERS:
             raise ValueError('Jersey number must be "0", "00" or "1"-"99".')

@@ -22,6 +22,12 @@ def test_player_rejects_blank_name(name):
         Player(name)
 
 
+@pytest.mark.parametrize("name", [None, 7])
+def test_player_rejects_non_text_name(name):
+    with pytest.raises(ValueError):
+        Player(name)
+
+
 @pytest.mark.parametrize("number", ["-1", "100", "07", "000", "", "abc", 7, True, 7.5])
 def test_player_rejects_invalid_number(number):
     with pytest.raises(ValueError):
