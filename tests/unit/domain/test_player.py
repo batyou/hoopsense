@@ -39,6 +39,10 @@ def test_player_accepts_valid_numbers(number):
     assert Player("Ali", number).number == number
 
 
+def test_players_with_same_name_are_different_people():
+    assert Player("Ali") != Player("Ali")
+
+
 def test_player_is_exported_from_domain_package():
     from hoopsense.domain import Player as ExportedPlayer
 

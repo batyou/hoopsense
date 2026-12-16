@@ -6,9 +6,11 @@ from dataclasses import dataclass
 VALID_JERSEY_NUMBERS = frozenset({"0", "00"} | {str(n) for n in range(1, 100)})
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, eq=False)
 class Player:
     """A basketball player.
+
+    Each instance is a separate person: two players with the same name are not equal.
 
     Attributes:
         name: Display name of the player.
