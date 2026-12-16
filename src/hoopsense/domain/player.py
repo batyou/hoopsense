@@ -2,7 +2,8 @@
 
 from dataclasses import dataclass
 
-MAX_JERSEY_NUMBER = 99
+# FIBA treats "0" and "00" as different numbers, so numbers are stored as text.
+VALID_JERSEY_NUMBERS = frozenset({"0", "00"} | {str(n) for n in range(1, 100)})
 
 
 @dataclass(frozen=True)
@@ -11,14 +12,14 @@ class Player:
 
     Attributes:
         name: Display name of the player.
-        number: Jersey number, if it is known.
+        number: Jersey number as text ("0", "00" or "1"-"99"), if it is known.
     """
 
     name: str
-    number: int | None = None
+    number: str | None = None
 
     def __post_init__(self) -> None:
         if not self.name.strip():
             raise ValueError("Player name must not be blank.")
-        if self.number is not None and not 0 <= self.number <= MAX_JERSEY_NUMBER:
-            raise ValueError(f"Jersey number must be between 0 and {MAX_JERSEY_NUMBER}.")
+        if self.number is not None and self.number not in VALID_JERSEY_NUMBERS:
+            raise ValueError('Jersey number must be "0", "00" or "1"-"99".')
