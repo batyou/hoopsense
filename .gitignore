@@ -1,0 +1,37 @@
+# Videolar ve videodan alınan kareler repoya girmez
+data/
+
+# İşverene hazırlanan sunum (maç karesi içeriyor)
+sunum/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Ortam ve gizli bilgiler
+.env
+.env.*
+
+# Editör ve işletim sistemi
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Video ve model dosyaları (yanlışlıkla eklenmesin)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.pt
+*.pth
+*.onnx
