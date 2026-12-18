@@ -26,7 +26,7 @@ def test_event_keeps_team_and_time():
     assert event.time_s == 12.5
 
 
-@pytest.mark.parametrize("time_s", [-0.1, "12", None, True])
+@pytest.mark.parametrize("time_s", [-0.1, "12", None, True, float("nan"), float("inf")])
 def test_event_rejects_invalid_time(time_s):
     with pytest.raises(ValueError):
         FakeEvent(Team("Hawks", "red"), time_s)
