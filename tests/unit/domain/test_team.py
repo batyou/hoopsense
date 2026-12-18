@@ -52,3 +52,13 @@ def test_add_player_rejects_same_player_twice():
 
     with pytest.raises(ValueError):
         team.add_player(ali)
+
+
+@pytest.mark.parametrize("player", ["Ali", None, 7])
+def test_add_player_rejects_non_player(player):
+    team = Team("Hawks", "red")
+
+    with pytest.raises(ValueError):
+        team.add_player(player)
+
+    assert team.players == ()
