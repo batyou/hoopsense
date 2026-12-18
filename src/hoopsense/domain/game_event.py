@@ -1,5 +1,6 @@
 """GameEvent: something that happens during a match."""
 
+import math
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
@@ -22,8 +23,8 @@ class GameEvent(ABC):
         if not isinstance(self.team, Team):
             raise ValueError("Event team must be a Team.")
         is_number = isinstance(self.time_s, int | float) and not isinstance(self.time_s, bool)
-        if not is_number or self.time_s < 0:
-            raise ValueError("Event time must be a number of seconds, 0 or more.")
+        if not is_number or not math.isfinite(self.time_s) or self.time_s < 0:
+            raise ValueError("Event time must be a finite number of seconds, 0 or more.")
 
     @property
     @abstractmethod
