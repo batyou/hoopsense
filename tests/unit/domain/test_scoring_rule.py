@@ -1,6 +1,6 @@
 import pytest
 
-from hoopsense.domain.scoring_rule import ScoringRule
+from hoopsense.domain.scoring_rule import THREE_ON_THREE, ScoringRule
 
 
 def test_rule_keeps_target_score():
@@ -43,3 +43,17 @@ def test_accepts_points_only_when_allowed(points, accepted):
 def test_accepts_points_rejects_invalid_points(points):
     with pytest.raises(ValueError):
         ScoringRule(21, (1, 2)).accepts_points(points)
+
+
+def test_three_on_three_rule_has_the_fiba_numbers():
+    assert THREE_ON_THREE.target_score == 21
+    assert THREE_ON_THREE.allowed_points == (1, 2)
+
+
+def test_three_on_three_rule_rejects_three_pointer():
+    assert THREE_ON_THREE.accepts_points(3) is False
+
+
+def test_three_on_three_match_ends_at_21():
+    assert THREE_ON_THREE.has_won(20) is False
+    assert THREE_ON_THREE.has_won(21) is True
