@@ -16,13 +16,27 @@ class ScoringRule:
 
     Attributes:
         target_score: The score that ends the match. A team that reaches it wins.
+        allowed_points: What one basket can be worth, for example (1, 2).
     """
 
     target_score: int
+    allowed_points: tuple[int, ...]
 
     def __post_init__(self) -> None:
         if not _is_whole_number(self.target_score) or self.target_score < 1:
             raise ValueError("Target score must be a whole number, 1 or more.")
+        if (
+            not isinstance(self.allowed_points, tuple)
+            or not self.allowed_points
+            or not all(_is_whole_number(p) and p >= 1 for p in self.allowed_points)
+        ):
+            raise ValueError("Allowed points must be a tuple of whole numbers, 1 or more.")
+
+    def accepts_points(self, points: int) -> bool:
+        """Tell whether a basket worth this many points is allowed by the rule."""
+        if not _is_whole_number(points):
+            raise ValueError("Points must be a whole number.")
+        return points in self.allowed_points
 
     def has_won(self, score: int) -> bool:
         """Tell whether this score is enough to win the match."""
