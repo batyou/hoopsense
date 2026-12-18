@@ -14,7 +14,8 @@ class Basket(GameEvent):
 
     Attributes:
         points: Points the shot is worth.
-        player: Who scored. It can be None, because the camera cannot always tell.
+        player: Who scored, and on the scoring team. It can be None, because the camera
+            cannot always tell.
     """
 
     points: int
@@ -24,6 +25,11 @@ class Basket(GameEvent):
         super().__post_init__()
         if type(self.points) is not int or self.points not in VALID_POINTS:
             raise ValueError("Basket points must be 1 or 2.")
+        if self.player is not None:
+            if not isinstance(self.player, Player):
+                raise ValueError("Basket player must be a Player or None.")
+            if self.player not in self.team.players:
+                raise ValueError("Basket player must be on the team that scored.")
 
     @property
     def points_scored(self) -> int:
