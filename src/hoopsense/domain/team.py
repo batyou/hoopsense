@@ -31,9 +31,16 @@ class Team:
     def add_player(self, player: Player) -> None:
         """Add a player to the team.
 
+        The team only checks its own roster. The same Player object can be added to two
+        different teams, because a team does not know about other teams. The match is
+        the place that will check this.
+
         Raises:
-            ValueError: If the player or their jersey number is already on the team.
+            ValueError: If it is not a Player, or the player or their jersey number is
+                already on the team.
         """
+        if not isinstance(player, Player):
+            raise ValueError("Only a Player can be added to a team.")
         if player in self._players:
             raise ValueError(f"{player.name} is already on the team.")
         if player.number is not None and any(p.number == player.number for p in self._players):
