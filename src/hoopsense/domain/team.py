@@ -46,3 +46,10 @@ class Team:
         if player.number is not None and any(p.number == player.number for p in self._players):
             raise ValueError(f"Jersey number {player.number} is already taken.")
         self._players.append(player)
+
+    def player_by_number(self, number: str) -> Player | None:
+        """Find the player who wears this jersey number, or None if nobody does."""
+        for player in self._players:
+            if player.number == number:
+                return player
+        return None
