@@ -3,6 +3,7 @@
 from hoopsense.domain.basket import Basket
 from hoopsense.domain.game_event import GameEvent
 from hoopsense.domain.player import Player
+from hoopsense.domain.scoring_rule import THREE_ON_THREE, ScoringRule
 from hoopsense.domain.team import Team
 
-__all__ = ["Basket", "GameEvent", "Player", "Team"]
+__all__ = ["THREE_ON_THREE", "Basket", "GameEvent", "Player", "ScoringRule", "Team"]
