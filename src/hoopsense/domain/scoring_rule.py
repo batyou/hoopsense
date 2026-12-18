@@ -43,3 +43,7 @@ class ScoringRule:
         if not _is_whole_number(score) or score < 0:
             raise ValueError("Score must be a whole number, 0 or more.")
         return score >= self.target_score
+
+
+# FIBA 3x3: 1 point inside the arc, 2 points outside it, first to 21 wins.
+THREE_ON_THREE = ScoringRule(target_score=21, allowed_points=(1, 2))
