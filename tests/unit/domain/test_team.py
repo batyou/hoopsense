@@ -12,7 +12,9 @@ def test_new_team_has_name_color_and_no_players():
     assert team.players == ()
 
 
-@pytest.mark.parametrize(("name", "color"), [("", "red"), (None, "red"), ("Hawks", "  ")])
+@pytest.mark.parametrize(
+    ("name", "color"), [("", "red"), (None, "red"), ("Hawks", "  "), ("Hawks", None)]
+)
 def test_team_rejects_blank_name_or_color(name, color):
     with pytest.raises(ValueError):
         Team(name, color)
