@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from hoopsense.domain.game_event import GameEvent
 from hoopsense.domain.player import Player
 
-VALID_POINTS = (1, 2)
+_VALID_POINTS = (1, 2)
 
 
 @dataclass(frozen=True, eq=False)
@@ -23,7 +23,7 @@ class Basket(GameEvent):
 
     def __post_init__(self) -> None:
         super().__post_init__()
-        if type(self.points) is not int or self.points not in VALID_POINTS:
+        if type(self.points) is not int or self.points not in _VALID_POINTS:
             raise ValueError("Basket points must be 1 or 2.")
         if self.player is not None:
             if not isinstance(self.player, Player):

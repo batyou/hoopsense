@@ -62,3 +62,9 @@ def test_basket_rejects_player_from_another_team():
 
     with pytest.raises(ValueError):
         Basket(hawks, 12.5, 2, ali)
+
+
+@pytest.mark.parametrize("time_s", [-1.0, float("nan")])
+def test_basket_runs_game_event_time_check(time_s):
+    with pytest.raises(ValueError):
+        Basket(Team("Hawks", "red"), time_s, 2)
