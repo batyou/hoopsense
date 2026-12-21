@@ -43,8 +43,11 @@ class Match:
         """Record an event of this match.
 
         Raises:
-            ValueError: If it is not a GameEvent, or its team is not playing in this match.
+            ValueError: If the match is over, it is not a GameEvent, or its team is not
+                playing in this match.
         """
+        if self.is_over:
+            raise ValueError("The match is over. No more events can be added.")
         if not isinstance(event, GameEvent):
             raise ValueError("Only a GameEvent can be added to a match.")
         if event.team not in self.teams:
@@ -56,3 +59,16 @@ class Match:
         if team not in self.teams:
             raise ValueError("This team is not playing in this match.")
         return sum(event.points_scored for event in self._events if event.team is team)
+
+    @property
+    def winner(self) -> Team | None:
+        """The team that reached the target score, or None while the match goes on."""
+        for team in self.teams:
+            if self.rule.has_won(self.score(team)):
+                return team
+        return None
+
+    @property
+    def is_over(self) -> bool:
+        """True once a team has won."""
+        return self.winner is not None
