@@ -1,5 +1,6 @@
 import pytest
 
+from hoopsense.domain.basket import Basket
 from hoopsense.domain.match import Match
 from hoopsense.domain.scoring_rule import THREE_ON_THREE, ScoringRule
 from hoopsense.domain.team import Team
@@ -40,3 +41,60 @@ def test_match_rejects_same_team_twice():
 def test_match_rejects_non_rule():
     with pytest.raises(ValueError):
         Match(Team("Hawks", "red"), Team("Bulls", "white"), 21)
+
+
+def make_match():
+    hawks, bulls = Team("Hawks", "red"), Team("Bulls", "white")
+    return Match(hawks, bulls), hawks, bulls
+
+
+def test_new_match_has_no_events_and_zero_score():
+    match, hawks, bulls = make_match()
+
+    assert match.events == ()
+    assert match.score(hawks) == 0
+    assert match.score(bulls) == 0
+
+
+def test_baskets_add_up_for_each_team():
+    match, hawks, bulls = make_match()
+
+    match.add_event(Basket(hawks, 10.0, 2))
+    match.add_event(Basket(bulls, 20.0, 1))
+    match.add_event(Basket(hawks, 30.0, 1))
+
+    assert match.score(hawks) == 3
+    assert match.score(bulls) == 1
+    assert len(match.events) == 3
+
+
+def test_events_keep_their_order():
+    match, hawks, bulls = make_match()
+    first, second = Basket(bulls, 5.0, 1), Basket(hawks, 8.0, 2)
+
+    match.add_event(first)
+    match.add_event(second)
+
+    assert match.events == (first, second)
+
+
+def test_add_event_rejects_non_event():
+    match, _, _ = make_match()
+
+    with pytest.raises(ValueError):
+        match.add_event("2 points")
+
+
+def test_add_event_rejects_team_outside_the_match():
+    match, _, _ = make_match()
+
+    with pytest.raises(ValueError):
+        match.add_event(Basket(Team("Lakers", "gold"), 10.0, 2))
+
+
+@pytest.mark.parametrize("team", [Team("Lakers", "gold"), "Hawks"])
+def test_score_rejects_team_outside_the_match(team):
+    match, _, _ = make_match()
+
+    with pytest.raises(ValueError):
+        match.score(team)
