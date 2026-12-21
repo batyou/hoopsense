@@ -1,5 +1,6 @@
 """Match: two teams, a scoring rule and the events recorded between them."""
 
+from hoopsense.domain.game_event import GameEvent
 from hoopsense.domain.scoring_rule import THREE_ON_THREE, ScoringRule
 from hoopsense.domain.team import Team
 
@@ -26,8 +27,32 @@ class Match:
         self.home = home
         self.away = away
         self.rule = rule
+        self._events: list[GameEvent] = []
 
     @property
     def teams(self) -> tuple[Team, Team]:
         """Both teams, home first."""
         return (self.home, self.away)
+
+    @property
+    def events(self) -> tuple[GameEvent, ...]:
+        """Events in the order they were added. Read-only."""
+        return tuple(self._events)
+
+    def add_event(self, event: GameEvent) -> None:
+        """Record an event of this match.
+
+        Raises:
+            ValueError: If it is not a GameEvent, or its team is not playing in this match.
+        """
+        if not isinstance(event, GameEvent):
+            raise ValueError("Only a GameEvent can be added to a match.")
+        if event.team not in self.teams:
+            raise ValueError(f"{event.team.name} is not playing in this match.")
+        self._events.append(event)
+
+    def score(self, team: Team) -> int:
+        """Total points of a team, from the events added so far."""
+        if team not in self.teams:
+            raise ValueError("This team is not playing in this match.")
+        return sum(event.points_scored for event in self._events if event.team is team)
