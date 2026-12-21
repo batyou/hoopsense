@@ -29,6 +29,17 @@ class Match:
         self.away = away
         self.rule = rule
         self._events: list[GameEvent] = []
+        self._check_no_shared_player()
+
+    def _check_no_shared_player(self) -> None:
+        """Raise if the same Player object is on both teams.
+
+        A Team cannot see the other team, so this check lives here. Players can still be
+        added after the match starts, so add_event runs it again.
+        """
+        shared = [p for p in self.home.players if p in self.away.players]
+        if shared:
+            raise ValueError(f"{shared[0].name} cannot play for both teams.")
 
     @property
     def teams(self) -> tuple[Team, Team]:
@@ -45,8 +56,10 @@ class Match:
 
         Raises:
             ValueError: If the match is over, it is not a GameEvent, its team is not
-                playing in this match, or it is a basket the rule does not allow.
+                playing in this match, it is a basket the rule does not allow, or a
+                player is now on both teams.
         """
+        self._check_no_shared_player()
         if self.is_over:
             raise ValueError("The match is over. No more events can be added.")
         if not isinstance(event, GameEvent):
