@@ -98,3 +98,61 @@ def test_score_rejects_team_outside_the_match(team):
 
     with pytest.raises(ValueError):
         match.score(team)
+
+
+def short_match():
+    """A match to 3 points, so tests need only a few baskets."""
+    hawks, bulls = Team("Hawks", "red"), Team("Bulls", "white")
+    rule = ScoringRule(target_score=3, allowed_points=(1, 2))
+    return Match(hawks, bulls, rule), hawks, bulls
+
+
+def test_new_match_is_not_over():
+    match, _, _ = short_match()
+
+    assert match.winner is None
+    assert not match.is_over
+
+
+def test_team_that_reaches_target_wins():
+    match, hawks, bulls = short_match()
+
+    match.add_event(Basket(hawks, 10.0, 2))
+    match.add_event(Basket(bulls, 20.0, 2))
+    match.add_event(Basket(bulls, 30.0, 1))
+
+    assert match.winner is bulls
+    assert match.is_over
+
+
+def test_going_past_target_still_wins():
+    match, hawks, _ = short_match()
+
+    match.add_event(Basket(hawks, 10.0, 2))
+    match.add_event(Basket(hawks, 20.0, 2))
+
+    assert match.score(hawks) == 4
+    assert match.winner is hawks
+
+
+def test_no_event_is_accepted_after_the_match_is_over():
+    match, hawks, bulls = short_match()
+    match.add_event(Basket(hawks, 10.0, 2))
+    match.add_event(Basket(hawks, 20.0, 1))
+
+    with pytest.raises(ValueError):
+        match.add_event(Basket(bulls, 30.0, 1))
+
+    assert match.score(bulls) == 0
+
+
+def test_three_on_three_ends_at_21():
+    match, hawks, _ = make_match()
+
+    for second in range(10):
+        match.add_event(Basket(hawks, float(second), 2))
+    assert not match.is_over
+
+    match.add_event(Basket(hawks, 10.0, 1))
+    assert match.score(hawks) == 21
+    assert match.winner is hawks
