@@ -2,6 +2,7 @@ import pytest
 
 from hoopsense.domain.basket import Basket
 from hoopsense.domain.match import Match
+from hoopsense.domain.player import Player
 from hoopsense.domain.scoring_rule import THREE_ON_THREE, ScoringRule
 from hoopsense.domain.team import Team
 
@@ -166,3 +167,34 @@ def test_basket_points_must_be_allowed_by_the_rule():
         match.add_event(Basket(hawks, 10.0, 1))
 
     assert match.events == ()
+
+
+def test_match_rejects_player_on_both_teams():
+    hawks, bulls = Team("Hawks", "red"), Team("Bulls", "white")
+    ali = Player("Ali", "7")
+    hawks.add_player(ali)
+    bulls.add_player(ali)
+
+    with pytest.raises(ValueError):
+        Match(hawks, bulls)
+
+
+def test_add_event_rejects_player_added_to_both_teams_later():
+    match, hawks, bulls = make_match()
+    ali = Player("Ali", "7")
+    hawks.add_player(ali)
+    bulls.add_player(ali)
+
+    with pytest.raises(ValueError):
+        match.add_event(Basket(hawks, 10.0, 2, ali))
+
+
+def test_basket_cannot_be_given_to_a_player_of_the_other_team():
+    match, hawks, bulls = make_match()
+    veli = Player("Veli", "4")
+    bulls.add_player(veli)
+
+    with pytest.raises(ValueError):
+        match.add_event(Basket(hawks, 10.0, 2, veli))
+
+    assert match.score(hawks) == 0
