@@ -1,5 +1,6 @@
 """Match: two teams, a scoring rule and the events recorded between them."""
 
+from hoopsense.domain.basket import Basket
 from hoopsense.domain.game_event import GameEvent
 from hoopsense.domain.scoring_rule import THREE_ON_THREE, ScoringRule
 from hoopsense.domain.team import Team
@@ -43,8 +44,8 @@ class Match:
         """Record an event of this match.
 
         Raises:
-            ValueError: If the match is over, it is not a GameEvent, or its team is not
-                playing in this match.
+            ValueError: If the match is over, it is not a GameEvent, its team is not
+                playing in this match, or it is a basket the rule does not allow.
         """
         if self.is_over:
             raise ValueError("The match is over. No more events can be added.")
@@ -52,6 +53,8 @@ class Match:
             raise ValueError("Only a GameEvent can be added to a match.")
         if event.team not in self.teams:
             raise ValueError(f"{event.team.name} is not playing in this match.")
+        if isinstance(event, Basket) and not self.rule.accepts_points(event.points):
+            raise ValueError(f"A {event.points}-point basket is not allowed by the rule.")
         self._events.append(event)
 
     def score(self, team: Team) -> int:
