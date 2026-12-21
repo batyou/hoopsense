@@ -156,3 +156,13 @@ def test_three_on_three_ends_at_21():
     match.add_event(Basket(hawks, 10.0, 1))
     assert match.score(hawks) == 21
     assert match.winner is hawks
+
+
+def test_basket_points_must_be_allowed_by_the_rule():
+    hawks, bulls = Team("Hawks", "red"), Team("Bulls", "white")
+    match = Match(hawks, bulls, ScoringRule(target_score=21, allowed_points=(2,)))
+
+    with pytest.raises(ValueError):
+        match.add_event(Basket(hawks, 10.0, 1))
+
+    assert match.events == ()
