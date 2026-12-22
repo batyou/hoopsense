@@ -1,24 +1,53 @@
 # HoopSense
 
-Tek sabit kameradan basketbol maçı skoru ve analizi.
+Basketball score and match analysis from a single fixed camera.
+
+**English** | [Türkçe](#türkçe)
+
+HoopSense is a Python project that extracts the score of a basketball game from the video of a single camera fixed by the court. It finds the players, separates the teams by jersey color, catches the moment the ball goes through the hoop and adds the points to that team. When it is not sure about a shot, it asks the user.
+
+The first target is 3x3 basketball. The project is being developed between December 2026 and June 2027 as part of an internship at Trunçgil.
+
+## Status
+
+The project skeleton is in place. The scoring classes are not written yet.
+
+## Development
+
+Requires Python 3.12. In the project folder (PowerShell):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe -m ruff check .
+```
+
+On macOS or Linux, run `source .venv/bin/activate` and then use `pip install -e ".[dev]"`, `pytest` and `ruff check .` directly.
+
+The development tools and their versions are listed in `pyproject.toml`, so they are not repeated here.
+
+## Documents (in Turkish)
+
+- [Implementation plan](implementation_plan.md): goals, scope, timeline, risks
+- [Architecture](docs/architecture.md): layers, classes, data flow
+
+## Data
+
+Video files and frames taken from them are not in this repository. They are kept locally in the `data/` folder.
+
+## Developer
+
+Batuhan Turgut, [github.com/batyou](https://github.com/batyou)
+
+---
+
+## Türkçe
 
 HoopSense, sahaya sabit konmuş tek bir kameranın videosundan basketbol maçının skorunu çıkaran bir Python projesi. Oyuncuları buluyor, forma renginden takımlarını ayırıyor, topun potadan geçtiği anı yakalıyor ve sayıyı o takıma yazıyor. Emin olmadığı şutları kullanıcıya soruyor.
 
 İlk hedef 3x3 basketbol. Proje Trunçgil stajı kapsamında Aralık 2026 - Haziran 2027 arasında geliştiriliyor.
 
-## Durum
+**Durum:** Proje iskeleti kuruldu. Skor sınıfları henüz yazılmadı.
 
-Planlama aşamasında. Kod henüz yok.
-
-## Belgeler
-
-- [Uygulama planı](implementation_plan.md): hedefler, kapsam, takvim, riskler
-- [Mimari](docs/architecture.md): katmanlar, sınıflar, veri akışı
-
-## Veri
-
-Video dosyaları ve videodan alınan kareler bu repoda yer almıyor. Yerelde `data/` klasöründe tutuluyor.
-
-## Geliştirici
-
-Batuhan Turgut, [github.com/batyou](https://github.com/batyou)
+Kurulum komutları yukarıdaki [Development](#development) bölümünde. Video dosyaları ve videodan alınan kareler bu repoda yer almıyor, yerelde `data/` klasöründe tutuluyor.
