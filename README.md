@@ -1,5 +1,7 @@
 # HoopSense
 
+[![CI](https://github.com/batyou/hoopsense/actions/workflows/ci.yml/badge.svg)](https://github.com/batyou/hoopsense/actions/workflows/ci.yml)
+
 Basketball score and match analysis from a single fixed camera.
 
 **English** | [Türkçe](#türkçe)
