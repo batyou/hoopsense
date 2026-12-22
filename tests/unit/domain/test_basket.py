@@ -37,13 +37,13 @@ def test_basket_points_scored_equals_points():
     assert basket.points_scored == 2
 
 
-@pytest.mark.parametrize("points", [1, 2])
-def test_basket_accepts_one_or_two_points(points):
+@pytest.mark.parametrize("points", [1, 2, 3])
+def test_basket_accepts_whole_points_from_one(points):
     assert Basket(Team("Hawks", "red"), 12.5, points).points == points
 
 
-@pytest.mark.parametrize("points", [0, 3, -1, True, 2.0, "2", None])
-def test_basket_rejects_other_points(points):
+@pytest.mark.parametrize("points", [0, -1, True, 2.0, "2", None])
+def test_basket_rejects_points_below_one_or_not_whole(points):
     with pytest.raises(ValueError):
         Basket(Team("Hawks", "red"), 12.5, points)
 
