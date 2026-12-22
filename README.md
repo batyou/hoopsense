@@ -1,5 +1,7 @@
 # HoopSense
 
+[![CI](https://github.com/batyou/hoopsense/actions/workflows/ci.yml/badge.svg)](https://github.com/batyou/hoopsense/actions/workflows/ci.yml)
+
 Basketball score and match analysis from a single fixed camera.
 
 **English** | [Türkçe](#türkçe)
@@ -18,10 +20,14 @@ Requires Python 3.12. In the project folder (PowerShell):
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install "pytest>=8" "ruff>=0.6"
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
 .\.venv\Scripts\python.exe -m pytest
 .\.venv\Scripts\python.exe -m ruff check .
 ```
+
+On macOS or Linux, run `source .venv/bin/activate` and then use `pip install -e ".[dev]"`, `pytest` and `ruff check .` directly.
+
+The development tools and their versions are listed in `pyproject.toml`, so they are not repeated here.
 
 ## Documents (in Turkish)
 
