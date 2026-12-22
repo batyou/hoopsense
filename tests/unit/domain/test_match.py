@@ -169,6 +169,24 @@ def test_basket_points_must_be_allowed_by_the_rule():
     assert match.events == ()
 
 
+def test_three_on_three_rejects_a_3_point_basket():
+    match, hawks, _ = make_match()
+
+    with pytest.raises(ValueError):
+        match.add_event(Basket(hawks, 10.0, 3))
+
+    assert match.score(hawks) == 0
+
+
+def test_rule_with_3_points_accepts_a_3_point_basket():
+    hawks, bulls = Team("Hawks", "red"), Team("Bulls", "white")
+    match = Match(hawks, bulls, ScoringRule(target_score=21, allowed_points=(1, 2, 3)))
+
+    match.add_event(Basket(hawks, 10.0, 3))
+
+    assert match.score(hawks) == 3
+
+
 def test_match_rejects_player_on_both_teams():
     hawks, bulls = Team("Hawks", "red"), Team("Bulls", "white")
     ali = Player("Ali", "7")
