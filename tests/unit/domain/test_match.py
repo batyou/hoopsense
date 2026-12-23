@@ -30,6 +30,16 @@ def test_match_accepts_another_rule():
 def test_match_rejects_non_team(other):
     with pytest.raises(ValueError):
         Match(Team("Hawks", "red"), other)
+    with pytest.raises(ValueError):
+        Match(other, Team("Hawks", "red"))
+
+
+@pytest.mark.parametrize("name", ["home", "away", "rule"])
+def test_match_setup_is_read_only(name):
+    match = Match(Team("Hawks", "red"), Team("Bulls", "white"))
+
+    with pytest.raises(AttributeError):
+        setattr(match, name, None)
 
 
 def test_match_rejects_same_team_twice():
@@ -208,11 +218,10 @@ def test_add_event_rejects_player_added_to_both_teams_later():
 
 
 def test_basket_cannot_be_given_to_a_player_of_the_other_team():
-    match, hawks, bulls = make_match()
+    _, hawks, bulls = make_match()
     veli = Player("Veli", "4")
     bulls.add_player(veli)
 
+    # Basket itself rejects this, so the event never reaches the match.
     with pytest.raises(ValueError):
-        match.add_event(Basket(hawks, 10.0, 2, veli))
-
-    assert match.score(hawks) == 0
+        Basket(hawks, 10.0, 2, veli)
