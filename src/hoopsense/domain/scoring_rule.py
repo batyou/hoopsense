@@ -16,7 +16,8 @@ class ScoringRule:
 
     Attributes:
         target_score: The score that ends the match. A team that reaches it wins.
-        allowed_points: What one basket can be worth, for example (1, 2).
+        allowed_points: What one basket can be worth, for example (1, 2). Stored sorted
+            and without repeats, so the order they are given in does not matter.
     """
 
     target_score: int
@@ -31,6 +32,8 @@ class ScoringRule:
             or not all(_is_whole_number(p) and p >= 1 for p in self.allowed_points)
         ):
             raise ValueError("Allowed points must be a tuple of whole numbers, 1 or more.")
+        # The dataclass is frozen, so a normal assignment is not possible here.
+        object.__setattr__(self, "allowed_points", tuple(sorted(set(self.allowed_points))))
 
     def accepts_points(self, points: int) -> bool:
         """Tell whether a basket worth this many points is allowed by the rule."""
