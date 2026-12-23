@@ -48,7 +48,14 @@ class Team:
         self._players.append(player)
 
     def player_by_number(self, number: str) -> Player | None:
-        """Find the player who wears this jersey number, or None if nobody does."""
+        """Find the player who wears this jersey number, or None if nobody does.
+
+        Raises:
+            ValueError: If the number is not text. Without this check, None would match
+                a player who has no number.
+        """
+        if not isinstance(number, str):
+            raise ValueError("Jersey number to look up must be text.")
         for player in self._players:
             if player.number == number:
                 return player
