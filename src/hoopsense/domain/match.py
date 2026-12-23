@@ -25,9 +25,9 @@ class Match:
             raise ValueError("A team cannot play against itself.")
         if not isinstance(rule, ScoringRule):
             raise ValueError("Match rule must be a ScoringRule.")
-        self.home = home
-        self.away = away
-        self.rule = rule
+        self._home = home
+        self._away = away
+        self._rule = rule
         self._events: list[GameEvent] = []
         self._check_no_shared_player()
 
@@ -40,6 +40,25 @@ class Match:
         shared = [p for p in self.home.players if p in self.away.players]
         if shared:
             raise ValueError(f"{shared[0].name} cannot play for both teams.")
+
+    def _is_playing(self, team: Team) -> bool:
+        """Tell whether this exact Team object is one of the two sides."""
+        return team is self._home or team is self._away
+
+    @property
+    def home(self) -> Team:
+        """The first team. Read-only."""
+        return self._home
+
+    @property
+    def away(self) -> Team:
+        """The second team. Read-only."""
+        return self._away
+
+    @property
+    def rule(self) -> ScoringRule:
+        """How baskets are scored and when the match ends. Read-only."""
+        return self._rule
 
     @property
     def teams(self) -> tuple[Team, Team]:
@@ -54,6 +73,9 @@ class Match:
     def add_event(self, event: GameEvent) -> None:
         """Record an event of this match.
 
+        Events can arrive out of time order, because video analysis can report a basket
+        late. They are kept in the order they were added.
+
         Raises:
             ValueError: If the match is over, it is not a GameEvent, its team is not
                 playing in this match, it is a basket the rule does not allow, or a
@@ -64,7 +86,7 @@ class Match:
             raise ValueError("The match is over. No more events can be added.")
         if not isinstance(event, GameEvent):
             raise ValueError("Only a GameEvent can be added to a match.")
-        if event.team not in self.teams:
+        if not self._is_playing(event.team):
             raise ValueError(f"{event.team.name} is not playing in this match.")
         if isinstance(event, Basket) and not self.rule.accepts_points(event.points):
             raise ValueError(f"A {event.points}-point basket is not allowed by the rule.")
@@ -72,7 +94,7 @@ class Match:
 
     def score(self, team: Team) -> int:
         """Total points of a team, from the events added so far."""
-        if team not in self.teams:
+        if not self._is_playing(team):
             raise ValueError("This team is not playing in this match.")
         return sum(event.points_scored for event in self._events if event.team is team)
 
