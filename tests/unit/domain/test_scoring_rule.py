@@ -57,3 +57,13 @@ def test_three_on_three_rule_rejects_three_pointer():
 def test_three_on_three_match_ends_at_21():
     assert THREE_ON_THREE.has_won(20) is False
     assert THREE_ON_THREE.has_won(21) is True
+
+
+def test_rules_are_equal_whatever_the_order_or_repeats_of_points():
+    assert ScoringRule(21, (2, 1)) == ScoringRule(21, (1, 2))
+    assert ScoringRule(21, (1, 1, 2)) == ScoringRule(21, (1, 2))
+
+
+def test_rule_rejects_negative_allowed_points():
+    with pytest.raises(ValueError):
+        ScoringRule(21, (-1,))
