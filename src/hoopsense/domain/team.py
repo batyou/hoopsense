@@ -5,11 +5,12 @@ from dataclasses import dataclass, field
 from hoopsense.domain.player import Player
 
 
-@dataclass(eq=False)
+@dataclass(frozen=True, eq=False)
 class Team:
     """A basketball team.
 
-    The name and the jersey color are stored without spaces at the start or end.
+    The name and the jersey color are stored without spaces at the start or end,
+    and cannot be changed later. Players can still be added with add_player.
 
     Attributes:
         name: Display name of the team.
@@ -24,8 +25,9 @@ class Team:
         for label, value in (("name", self.name), ("jersey color", self.jersey_color)):
             if not isinstance(value, str) or not value.strip():
                 raise ValueError(f"Team {label} must be non-blank text.")
-        self.name = self.name.strip()
-        self.jersey_color = self.jersey_color.strip()
+        # The dataclass is frozen, so a normal assignment is not possible here.
+        object.__setattr__(self, "name", self.name.strip())
+        object.__setattr__(self, "jersey_color", self.jersey_color.strip())
 
     @property
     def players(self) -> tuple[Player, ...]:
