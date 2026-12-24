@@ -64,3 +64,51 @@ def test_add_player_rejects_non_player(player):
         team.add_player(player)
 
     assert team.players == ()
+
+
+def test_player_by_number_finds_the_player():
+    team = Team("Hawks", "red")
+    ali = Player("Ali", "7")
+    team.add_player(ali)
+    team.add_player(Player("Veli", "10"))
+
+    assert team.player_by_number("7") is ali
+
+
+def test_player_by_number_returns_none_when_missing():
+    team = Team("Hawks", "red")
+    team.add_player(Player("Ali", "7"))
+
+    assert team.player_by_number("8") is None
+
+
+def test_player_by_number_tells_zero_and_double_zero_apart():
+    team = Team("Hawks", "red")
+    zero, double_zero = Player("Ali", "0"), Player("Veli", "00")
+    team.add_player(zero)
+    team.add_player(double_zero)
+
+    assert team.player_by_number("0") is zero
+    assert team.player_by_number("00") is double_zero
+
+
+@pytest.mark.parametrize("number", [None, 7])
+def test_player_by_number_rejects_non_text(number):
+    team = Team("Hawks", "red")
+    team.add_player(Player("Ali"))
+
+    with pytest.raises(ValueError):
+        team.player_by_number(number)
+
+
+def test_player_by_number_skips_players_without_a_number():
+    team = Team("Hawks", "red")
+    veli = Player("Veli", "7")
+    team.add_player(Player("Ali"))
+    team.add_player(veli)
+
+    assert team.player_by_number("7") is veli
+
+
+def test_player_by_number_returns_none_for_an_empty_team():
+    assert Team("Hawks", "red").player_by_number("7") is None
