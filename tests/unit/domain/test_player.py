@@ -34,6 +34,12 @@ def test_player_rejects_invalid_number(number):
         Player("Ali", number)
 
 
+@pytest.mark.parametrize("number", [["7"], {"7": 1}])
+def test_player_rejects_unhashable_number(number):
+    with pytest.raises(ValueError):
+        Player("Ali", number)
+
+
 @pytest.mark.parametrize("number", ["0", "00", "1", "99"])
 def test_player_accepts_valid_numbers(number):
     assert Player("Ali", number).number == number
