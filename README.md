@@ -12,7 +12,9 @@ The first target is 3x3 basketball. The project is being developed between Decem
 
 ## Status
 
-The project skeleton is in place. The scoring classes are not written yet.
+The 3x3 scoring layer is written and tested: players, teams, baskets, the scoring rule and the match. It keeps the score and ends the match when a team reaches 21. It is only used from Python code for now.
+
+Next step: a command line tool to enter baskets by hand. Video analysis has not started yet.
 
 ## Development
 
@@ -50,6 +52,8 @@ HoopSense, sahaya sabit konmuş tek bir kameranın videosundan basketbol maçın
 
 İlk hedef 3x3 basketbol. Proje Trunçgil stajı kapsamında Aralık 2026 - Haziran 2027 arasında geliştiriliyor.
 
-**Durum:** Proje iskeleti kuruldu. Skor sınıfları henüz yazılmadı.
+**Durum:** 3x3 skor katmanı yazıldı ve test edildi: oyuncular, takımlar, basketler, skor kuralı ve maç. Skoru tutuyor, bir takım 21 sayıya ulaşınca maçı bitiriyor. Şimdilik sadece Python kodundan kullanılabiliyor.
+
+Sıradaki adım, basketleri elle girmek için bir komut satırı aracı. Video analizi henüz başlamadı.
 
 Kurulum komutları yukarıdaki [Development](#development) bölümünde. Video dosyaları ve videodan alınan kareler bu repoda yer almıyor, yerelde `data/` klasöründe tutuluyor.
