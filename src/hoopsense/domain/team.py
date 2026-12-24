@@ -9,6 +9,8 @@ from hoopsense.domain.player import Player
 class Team:
     """A basketball team.
 
+    The name and the jersey color are stored without spaces at the start or end.
+
     Attributes:
         name: Display name of the team.
         jersey_color: Color of the jerseys, used to tell the teams apart.
@@ -22,6 +24,8 @@ class Team:
         for label, value in (("name", self.name), ("jersey color", self.jersey_color)):
             if not isinstance(value, str) or not value.strip():
                 raise ValueError(f"Team {label} must be non-blank text.")
+        self.name = self.name.strip()
+        self.jersey_color = self.jersey_color.strip()
 
     @property
     def players(self) -> tuple[Player, ...]:
