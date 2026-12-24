@@ -16,6 +16,13 @@ def test_player_number_is_optional():
     assert player.number is None
 
 
+@pytest.mark.parametrize(
+    ("name", "stored"), [("  Ali  ", "Ali"), ("Ali\n", "Ali"), (" Ali Can ", "Ali Can")]
+)
+def test_player_name_is_stored_without_outer_spaces(name, stored):
+    assert Player(name).name == stored
+
+
 @pytest.mark.parametrize("name", ["", "   "])
 def test_player_rejects_blank_name(name):
     with pytest.raises(ValueError):
