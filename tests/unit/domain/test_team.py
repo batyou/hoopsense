@@ -20,6 +20,13 @@ def test_team_rejects_blank_name_or_color(name, color):
         Team(name, color)
 
 
+def test_team_name_and_color_are_stored_without_outer_spaces():
+    team = Team(" Red Hawks ", "  red\n")
+
+    assert team.name == "Red Hawks"
+    assert team.jersey_color == "red"
+
+
 def test_add_player_keeps_order():
     team = Team("Hawks", "red")
     ali, veli = Player("Ali", "0"), Player("Veli", "00")
