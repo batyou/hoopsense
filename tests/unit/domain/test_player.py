@@ -1,3 +1,5 @@
+from dataclasses import FrozenInstanceError
+
 import pytest
 
 from hoopsense.domain.player import Player
@@ -50,6 +52,14 @@ def test_player_rejects_unhashable_number(number):
 @pytest.mark.parametrize("number", ["0", "00", "1", "99"])
 def test_player_accepts_valid_numbers(number):
     assert Player("Ali", number).number == number
+
+
+@pytest.mark.parametrize(("field", "value"), [("name", "Veli"), ("number", "8")])
+def test_player_cannot_be_changed(field, value):
+    player = Player("Ali", "7")
+
+    with pytest.raises(FrozenInstanceError):
+        setattr(player, field, value)
 
 
 def test_players_with_same_name_are_different_people():
