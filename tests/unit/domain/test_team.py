@@ -1,3 +1,5 @@
+from dataclasses import FrozenInstanceError
+
 import pytest
 
 from hoopsense.domain.player import Player
@@ -25,6 +27,14 @@ def test_team_name_and_color_are_stored_without_outer_spaces():
 
     assert team.name == "Red Hawks"
     assert team.jersey_color == "red"
+
+
+@pytest.mark.parametrize(("field", "value"), [("name", ""), ("jersey_color", "blue")])
+def test_team_name_and_color_cannot_be_changed(field, value):
+    team = Team("Hawks", "red")
+
+    with pytest.raises(FrozenInstanceError):
+        setattr(team, field, value)
 
 
 def test_add_player_keeps_order():
