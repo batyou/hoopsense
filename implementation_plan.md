@@ -93,8 +93,9 @@ Test maçlarında sistem ekrandaki skora bakmadan sayıyor. Skor yalnızca sonuc
 ## 6. Çalışma yöntemi
 
 - **Görev yönetimi:** GitHub Projects üzerinde Scrumban panosu
-  - Kolonlar: Backlog → Ready (en fazla 5) → In Progress (en fazla 2) → Review (en fazla 2) → Done
-  - Her iş günü için ayrı bir issue açılıyor.
+  - Kolonlar: Yapılacak → Devam ediyor (en fazla 2) → İncelemede (en fazla 2) → Bitti
+  - Her görev için ayrı bir issue açılıyor. Birlikte giden işler bir ana issue altında toplanıyor.
+  - Milestone'lar haftalık sprint olarak kullanılıyor.
   - WIP limiti doluysa yeni iş çekilmiyor, önce eldeki iş bitiriliyor.
 - **Git akışı:**
   - `main` dalına doğrudan push yok.
@@ -105,6 +106,7 @@ Test maçlarında sistem ekrandaki skora bakmadan sayıyor. Skor yalnızca sonuc
     - `fix(vision): ignore referee in team classification`
   - Gün sonunda `Closes #<issue>` ile pull request, mentor incelemesinden sonra merge.
 - **Günlük ritim:** Sabah daily stand-up (dün ne yaptım, bugün ne yapacağım, nerede takıldım). Her gün commit ve staj defterine o günün teknik özeti ile PR bağlantısı.
+- **Sprint sonu:** Haftanın kısa review ve retrospektif notu [docs/sprints](docs/sprints) klasörüne yazılıyor.
 - **Blog:** Paneldeki blog sekmesine staj boyunca teknik yazılar. Konu adayları: forma rengiyle takım ayırma, AGPL ile Apache-2.0 farkı, skoru doğrulamak için ekrandaki tabelayı kullanmak.
 
 ## 7. Yol haritası
@@ -119,7 +121,7 @@ Test maçlarında sistem ekrandaki skora bakmadan sayıyor. Skor yalnızca sonuc
 
 ### Ocak - Haziran: aylık
 
-Her ayın işleri ay başında günlük issue'lara bölünüyor. Bir ay gecikirse ek özellikler bırakılıyor, skor sistemi ve düzeltme ekranı korunuyor.
+Her ayın işleri ay başında haftalık milestone'lara ve issue'lara bölünüyor. Bir ay gecikirse ek özellikler bırakılıyor, skor sistemi ve düzeltme ekranı korunuyor.
 
 | Ay | Hedef | Ay sonunda çalışan |
 |---|---|---|
