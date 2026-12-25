@@ -36,7 +36,12 @@ class ScoringRule:
         object.__setattr__(self, "allowed_points", tuple(sorted(set(self.allowed_points))))
 
     def accepts_points(self, points: int) -> bool:
-        """Tell whether a basket worth this many points is allowed by the rule."""
+        """Tell whether a basket worth this many points is allowed by the rule.
+
+        Zero and negative whole numbers simply give False, because this only asks a
+        question about a basket. has_won raises for a negative score, because a score
+        can never be below zero.
+        """
         if not _is_whole_number(points):
             raise ValueError("Points must be a whole number.")
         return points in self.allowed_points
