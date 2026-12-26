@@ -31,12 +31,42 @@ Staj sonunda şunlar çalışıyor olacak:
 | Pota ve saha sınırını işaretleme | Şut haritası |
 | Oyuncu ve top tespiti, kareler arası takip | 1'lik ve 2'lik atışı atış yerinden otomatik ayırma |
 | Forma rengine göre takım ayrımı | Faul anlarını işaretleme |
-| Basket tespiti ve "emin değilim" kararı | Beklenen şut değeri (futboldaki xG gibi) |
+| Basket tespiti ve "emin değilim" kararı | Beklenen şut değeri (futboldaki xG gibi, aşağıda) |
 | Ekrandaki skorla doğrulama (skor varsa) | Canlı analiz |
 | Düzeltme ekranı | Birden fazla kamera |
 | Takım skoru, maç raporu, özet video | |
 
 İlk sürüm maç bittikten sonra videoyu işliyor. Canlı çalışmıyor.
+
+### Kamera kurulumu
+
+Kulüplerden isteyeceğim kurulum:
+
+- Kamera çemberden (3,05 m) yüksekte dursun. Alçak açıdan, potanın önünden geçen top girmiş gibi görünebilir. 4 m başlangıç değeri, ilk denemelerde netleşecek.
+- Yandan ya da çaprazdan baksın, pota ve yarım saha hep karede olsun.
+- Yatay, 1080p, mümkünse 60 kare/sn çeksin. Maç boyunca yakınlaştırma ve kaydırma olmasın.
+
+### Kullanıcının cevaplarından öğrenme
+
+Emin olunamayan her şutun klibi, kullanıcının "girdi" ya da "girmedi" cevabıyla birlikte saklanacak. Bu klipler basket tespitini yeniden eğitmek için etiketli örnek olacak. Model kendiliğinden öğrenmiyor, eğitim ayrı bir adım. Test maçlarının klipleri eğitimde kullanılmayacak, yoksa ölçülen doğruluk gerçeği göstermez. Kulüp videoları ancak yazılı anlaşma izin veriyorsa kullanılacak.
+
+### Beklenen şut değeri (1.0'dan sonra)
+
+Soru şu: bu oyuncu bugün attığı şutlardan kaçını sokmalıydı, kaçını soktu?
+
+1. Saha bölgelere ayrılır. Her bölgede oyuncunun şutları ve isabetleri sayılır.
+2. Oyuncunun o bölgedeki oranı hesaplanır: `oran = (isabet + k × ortalama) / (şut + k)`. `ortalama` bütün oyuncuların o bölgedeki isabet oranı. `k` ortalamanın ağırlığı: az şutta ortalama, çok şutta oyuncunun kendi geçmişi belirleyici olur.
+3. O günkü her şutun oranı toplanır, çıkan sayı beklenen isabettir. Gerçek isabetle farkına bakılır. Oran hesabına o günün şutları katılmaz.
+
+Uydurma sayılarla örnek: 20 şutta 12 isabet, bölge ortalaması %40, `k` = 20 ise oran (12 + 8) / 40 = %50. Bugün oradan 10 şutta 5 isabet beklenir. 3 isabet 2 eksiktir. Şutlar birbirinden bağımsız sayılırsa standart sapma √(10 × 0,5 × 0,5) ≈ 1,6 olduğu için bu fark şansla da açıklanabilir. Rapor "beklenenin altında" derken bunu da göstermeli.
+
+`k` tahminle seçilmeyecek. Eski maçlardan hesaplanan oranın sonraki maçları en iyi tahmin ettiği değer alınacak.
+
+Gerekenler:
+
+- Kaçan şutların kaydı. Bugün sadece giren basketler tutuluyor.
+- Atış yeri ve atan oyuncu. İkisi de video kısmından gelecek.
+- Birden fazla maçın verisi.
 
 ## 4. Mimari (özet)
 
@@ -93,8 +123,9 @@ Test maçlarında sistem ekrandaki skora bakmadan sayıyor. Skor yalnızca sonuc
 ## 6. Çalışma yöntemi
 
 - **Görev yönetimi:** GitHub Projects üzerinde Scrumban panosu
-  - Kolonlar: Backlog → Ready (en fazla 5) → In Progress (en fazla 2) → Review (en fazla 2) → Done
-  - Her iş günü için ayrı bir issue açılıyor.
+  - Kolonlar: Yapılacak → Devam ediyor (en fazla 2) → İncelemede (en fazla 2) → Bitti
+  - Her görev için ayrı bir issue açılıyor. Birlikte giden işler bir ana issue altında toplanıyor.
+  - Milestone'lar haftalık sprint olarak kullanılıyor.
   - WIP limiti doluysa yeni iş çekilmiyor, önce eldeki iş bitiriliyor.
 - **Git akışı:**
   - `main` dalına doğrudan push yok.
@@ -105,6 +136,7 @@ Test maçlarında sistem ekrandaki skora bakmadan sayıyor. Skor yalnızca sonuc
     - `fix(vision): ignore referee in team classification`
   - Gün sonunda `Closes #<issue>` ile pull request, mentor incelemesinden sonra merge.
 - **Günlük ritim:** Sabah daily stand-up (dün ne yaptım, bugün ne yapacağım, nerede takıldım). Her gün commit ve staj defterine o günün teknik özeti ile PR bağlantısı.
+- **Sprint sonu:** Haftanın kısa review ve retrospektif notu [docs/sprints](docs/sprints) klasörüne yazılıyor.
 - **Blog:** Paneldeki blog sekmesine staj boyunca teknik yazılar. Konu adayları: forma rengiyle takım ayırma, AGPL ile Apache-2.0 farkı, skoru doğrulamak için ekrandaki tabelayı kullanmak.
 
 ## 7. Yol haritası
@@ -119,7 +151,7 @@ Test maçlarında sistem ekrandaki skora bakmadan sayıyor. Skor yalnızca sonuc
 
 ### Ocak - Haziran: aylık
 
-Her ayın işleri ay başında günlük issue'lara bölünüyor. Bir ay gecikirse ek özellikler bırakılıyor, skor sistemi ve düzeltme ekranı korunuyor.
+Her ayın işleri ay başında haftalık milestone'lara ve issue'lara bölünüyor. Bir ay gecikirse ek özellikler bırakılıyor, skor sistemi ve düzeltme ekranı korunuyor.
 
 | Ay | Hedef | Ay sonunda çalışan |
 |---|---|---|
