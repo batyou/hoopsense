@@ -105,7 +105,7 @@ gantt
     axisFormat %b %Y
     todayMarker off
     section Score
-    0.1 Score rules                  :done, 2026-12-14, 2026-12-26
+    0.1 Score rules                  :done, 2026-12-14, 2026-12-28
     0.2 Manual entry                 :active, 2026-12-25, 2027-01-02
     section Video
     0.3 Read video, mark the court   :2027-01-04, 2027-01-31
@@ -121,7 +121,7 @@ gantt
 
 **Later ideas:** player statistics, shot map, expected shot value, marking fouls, live analysis.
 
-Version numbers follow [SemVer](https://semver.org/) (`MAJOR.MINOR.PATCH`): MAJOR for breaking changes, MINOR for new features, PATCH for bug fixes. Before 1.0, a MINOR version can also break things. See the [changelog](CHANGELOG.md).
+Version numbers follow [SemVer](https://semver.org/) (`MAJOR.MINOR.PATCH`): MAJOR for breaking changes, MINOR for new features, PATCH for bug fixes. Before 1.0, a MINOR version can also break things. See the [releases](https://github.com/batyou/hoopsense/releases) and the [changelog](CHANGELOG.md).
 
 ## 🛠️ Development
 
@@ -204,7 +204,7 @@ Bunun için kaçan şutlar, atış yeri ve atan oyuncu gerekiyor. Bunlar video k
 
 | Sürüm | Ne ekliyor | Planlanan |
 |---|---|---|
-| **0.1** | 3x3 skor kuralları (yazıldı, henüz yayımlanmadı) | Aralık 2026 |
+| **0.1** | 3x3 skor kuralları ([yayımlandı](https://github.com/batyou/hoopsense/releases/tag/v0.1.0)) | Aralık 2026 |
 | 0.2 | Elle basket girişi | Ocak 2027 |
 | 0.3 | Video okuma, pota ve sahayı işaretleme | Ocak 2027 |
 | 0.4 | Oyuncuları bulma, takımları ayırma | Şubat 2027 |
