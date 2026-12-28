@@ -1,3 +1,5 @@
+from dataclasses import FrozenInstanceError
+
 import pytest
 
 from hoopsense.domain.scoring_rule import THREE_ON_THREE, ScoringRule
@@ -34,7 +36,9 @@ def test_rule_rejects_invalid_allowed_points(allowed):
         ScoringRule(21, allowed)
 
 
-@pytest.mark.parametrize(("points", "accepted"), [(1, True), (2, True), (0, False), (3, False)])
+@pytest.mark.parametrize(
+    ("points", "accepted"), [(1, True), (2, True), (0, False), (-1, False), (3, False)]
+)
 def test_accepts_points_only_when_allowed(points, accepted):
     assert ScoringRule(21, (1, 2)).accepts_points(points) is accepted
 
@@ -62,6 +66,14 @@ def test_three_on_three_match_ends_at_21():
 def test_rules_are_equal_whatever_the_order_or_repeats_of_points():
     assert ScoringRule(21, (2, 1)) == ScoringRule(21, (1, 2))
     assert ScoringRule(21, (1, 1, 2)) == ScoringRule(21, (1, 2))
+
+
+@pytest.mark.parametrize(("field", "value"), [("target_score", 11), ("allowed_points", (3,))])
+def test_rule_cannot_be_changed(field, value):
+    rule = ScoringRule(21, (1, 2))
+
+    with pytest.raises(FrozenInstanceError):
+        setattr(rule, field, value)
 
 
 def test_rule_rejects_negative_allowed_points():

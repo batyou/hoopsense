@@ -4,13 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hoopsense"
-version = "0.1.0"
 description = "Basketball score and match analysis from a single fixed camera"
 readme = "README.md"
 requires-python = ">=3.12"
+dynamic = ["version"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
+
+# The version is written only in src/hoopsense/__init__.py.
+[tool.setuptools.dynamic]
+version = { attr = "hoopsense.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["src"]

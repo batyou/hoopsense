@@ -13,7 +13,7 @@ class Player:
     Each instance is a separate person: two players with the same name are not equal.
 
     Attributes:
-        name: Display name of the player.
+        name: Display name of the player. Stored without spaces at the start or end.
         number: Jersey number as text ("0", "00" or "1"-"99"), if it is known.
     """
 
@@ -23,5 +23,9 @@ class Player:
     def __post_init__(self) -> None:
         if not isinstance(self.name, str) or not self.name.strip():
             raise ValueError("Player name must be non-blank text.")
-        if self.number is not None and self.number not in VALID_JERSEY_NUMBERS:
+        if self.number is not None and (
+            not isinstance(self.number, str) or self.number not in VALID_JERSEY_NUMBERS
+        ):
             raise ValueError('Jersey number must be "0", "00" or "1"-"99".')
+        # The dataclass is frozen, so a normal assignment is not possible here.
+        object.__setattr__(self, "name", self.name.strip())
