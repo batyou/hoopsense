@@ -83,6 +83,10 @@ Bir maç videosunun işlenmesi:
 
 Elle giriş yolunda 2-6 arası adımlar yok: `ManualInput` doğrudan `Basket` üretip `Match`'e verir.
 
+- Girilen basketler sırada bekler, `send_to` onları girildikleri sırayla `Match`'e ekler. Skor o zaman değişir.
+- Forma numarası yazılırsa oyuncu sayıyı atan takımda aranır, bulunamazsa hata verilir. Numara yazmak zorunlu değil.
+- Basketin kurala uygun olup olmadığına `ManualInput` değil `Match` bakar. `Match` bir basketi reddederse arkasındakiler sırada kalır.
+
 ```mermaid
 sequenceDiagram
     participant V as VideoAnalyzer
@@ -123,7 +127,7 @@ sequenceDiagram
 │   └── architecture.md
 ├── src/
 │   └── hoopsense/
-│       ├── domain/      Match, Team, Player, GameEvent, ScoringRule, EventSource
+│       ├── domain/      Match, Team, Player, GameEvent, ScoringRule, EventSource, ManualInput
 │       ├── vision/      VideoAnalyzer, PlayerDetector, TeamClassifier, BasketDetector
 │       ├── review/      ScoreboardVerifier, ReviewQueue
 │       ├── reports/     maç raporu, özet video
