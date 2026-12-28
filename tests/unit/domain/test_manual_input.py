@@ -2,6 +2,7 @@ import pytest
 
 from hoopsense.domain.manual_input import ManualInput
 from hoopsense.domain.match import Match
+from hoopsense.domain.player import Player
 from hoopsense.domain.team import Team
 
 
@@ -55,3 +56,44 @@ def test_entered_baskets_change_the_score_only_after_they_are_sent():
     assert match.score(hawks) == 2
     assert match.score(bulls) == 1
     assert entry.next_event() is None
+
+
+def test_jersey_number_finds_the_scorer():
+    hawks = Team("Hawks", "red")
+    ali, can = Player("Ali", "0"), Player("Can", "00")
+    hawks.add_player(ali)
+    hawks.add_player(can)
+    entry = ManualInput()
+
+    entry.add_basket(hawks, time_s=12.5, points=2, number="00")
+
+    basket = entry.next_event()
+    assert basket.player is can
+    assert (basket.team, basket.time_s, basket.points) == (hawks, 12.5, 2)
+
+
+def test_number_is_looked_up_only_on_the_scoring_team():
+    hawks, bulls = Team("Hawks", "red"), Team("Bulls", "white")
+    bulls.add_player(Player("Ali", "23"))
+    entry = ManualInput()
+
+    with pytest.raises(ValueError, match="Hawks has no player with number 23"):
+        entry.add_basket(hawks, time_s=12.5, points=2, number="23")
+
+    assert entry.next_event() is None
+
+
+def test_number_that_is_not_text_is_rejected():
+    hawks = Team("Hawks", "red")
+    hawks.add_player(Player("Ali", "23"))
+    entry = ManualInput()
+
+    with pytest.raises(ValueError):
+        entry.add_basket(hawks, time_s=12.5, points=2, number=23)
+
+    assert entry.next_event() is None
+
+
+def test_team_that_is_not_a_team_is_rejected_even_with_a_number():
+    with pytest.raises(ValueError):
+        ManualInput().add_basket("Hawks", time_s=12.5, points=2, number="23")
