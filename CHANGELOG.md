@@ -4,6 +4,8 @@ Changes that matter to someone using HoopSense are listed here, newest first. Th
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-30
+
 The 3x3 scoring layer. It is used from Python code and needs no video.
 
 ### Added
@@ -14,3 +16,6 @@ The 3x3 scoring layer. It is used from Python code and needs no video.
 - `GameEvent`, the base class of everything recorded during a match, and `Basket`.
 - `ScoringRule` for the target score and the allowed basket points, and the ready `THREE_ON_THREE` rule.
 - `Match`, which keeps the score of two teams, rejects baskets the rule does not allow and ends when a team reaches the target score.
+
+[Unreleased]: https://github.com/batyou/hoopsense/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/batyou/hoopsense/releases/tag/v0.1.0
