@@ -105,7 +105,7 @@ gantt
     axisFormat %b %Y
     todayMarker off
     section Score
-    0.1 Score rules                  :done, 2026-12-14, 2026-12-28
+    0.1 Score rules                  :done, 2026-12-14, 2026-12-30
     0.2 Manual entry                 :active, 2026-12-25, 2027-01-02
     section Video
     0.3 Read video, mark the court   :2027-01-04, 2027-01-31
