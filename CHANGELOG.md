@@ -4,6 +4,11 @@ Changes that matter to someone using HoopSense are listed here, newest first. Th
 
 ## [Unreleased]
 
+### Added
+
+- `EventSource`, the base class for everything that gives events to a match.
+- `ManualInput`, which keeps baskets entered by hand and sends them to a match in the order they were entered. A jersey number finds the scorer.
+
 ## [0.1.0] - 2026-12-30
 
 The 3x3 scoring layer. It is used from Python code and needs no video.
