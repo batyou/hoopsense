@@ -4,7 +4,7 @@ Changes that matter to someone using HoopSense are listed here, newest first. Th
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-12-28
+## [0.1.0] - 2026-12-30
 
 The 3x3 scoring layer. It is used from Python code and needs no video.
 
