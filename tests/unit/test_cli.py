@@ -1,12 +1,23 @@
 import pytest
 
-from hoopsense.cli import parse_basket
+from hoopsense.cli import keep_score, parse_basket
 from hoopsense.domain import Match, Team
 
 
 @pytest.fixture
 def match():
     return Match(Team("Hawks", "red"), Team("Bulls", "white"))
+
+
+@pytest.fixture
+def type_lines(monkeypatch):
+    """Answer each input() call with the next line, as if a user typed it."""
+
+    def use(*lines):
+        waiting = iter(lines)
+        monkeypatch.setattr("builtins.input", lambda prompt: next(waiting))
+
+    return use
 
 
 def test_h_is_the_home_team_and_a_is_the_away_team(match):
@@ -29,3 +40,36 @@ def test_line_that_is_not_a_side_and_a_number_is_rejected(line, match):
 
 def test_points_the_rule_does_not_allow_are_left_to_the_match(match):
     assert parse_basket("h 3", match) == (match.home, 3)
+
+
+def test_score_is_shown_at_the_start_after_each_basket_and_at_the_end(match, type_lines, capsys):
+    type_lines("h 2", "a 1", "q")
+
+    keep_score(match)
+
+    assert capsys.readouterr().out.splitlines() == [
+        "Hawks 0 - 0 Bulls",
+        "Hawks 2 - 0 Bulls",
+        "Hawks 2 - 1 Bulls",
+        "Final score: Hawks 2 - 1 Bulls",
+    ]
+
+
+@pytest.mark.parametrize("bad_line", ["hello", "h 0", "h 3"])
+def test_bad_line_is_explained_and_the_next_one_still_counts(bad_line, match, type_lines, capsys):
+    type_lines(bad_line, "a 1", "q")
+
+    keep_score(match)
+
+    lines = capsys.readouterr().out.splitlines()
+    assert len(lines) == 4  # start, explanation, score, final score
+    assert lines[2] == "Hawks 0 - 1 Bulls"
+
+
+def test_baskets_are_timed_from_the_start(match, type_lines):
+    type_lines("h 2", "a 1", "q")
+    times = iter([100.0, 112.5, 131.0])
+
+    keep_score(match, clock=lambda: next(times))
+
+    assert [event.time_s for event in match.events] == [12.5, 31.0]
