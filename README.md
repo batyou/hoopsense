@@ -76,7 +76,7 @@ print(match.score(hawks), "-", match.score(bulls))  # 2 - 1
 Only the green part is written today. The rest is the plan.
 
 ```mermaid
-flowchart LR
+flowchart TD
     V["🎥 Video"] --> P["👥 Find players<br/>and the ball"] --> T["👕 Separate teams<br/>by jersey color"] --> B{"🏀 Did it<br/>go in?"}
     B -->|yes| S["🧮 Score"]
     B -->|not sure| U["❓ Ask the user"]
@@ -115,24 +115,15 @@ This needs missed shots, shot locations and player identity, which will come fro
 
 ## 🧭 Roadmap
 
-```mermaid
-gantt
-    title From score rules to a real club match
-    dateFormat YYYY-MM-DD
-    axisFormat %b %Y
-    todayMarker off
-    section Score
-    0.1 Score rules                  :done, 2026-12-14, 2026-12-30
-    0.2 Manual entry                 :active, 2026-12-25, 2027-01-02
-    section Video
-    0.3 Read video, mark the court   :2027-01-04, 2027-01-31
-    0.4 Players and teams            :2027-02-01, 2027-02-28
-    0.5 Basket detection             :2027-03-01, 2027-03-31
-    section Product
-    0.6 Correction screen, report    :2027-04-01, 2027-04-30
-    Trial with a club's own video    :2027-05-01, 2027-05-31
-    1.0 release                      :milestone, 2027-06-15, 0d
-```
+| Version | What it adds | Planned |
+|---|---|---|
+| ✅ **0.1** | Score rules ([released](https://github.com/batyou/hoopsense/releases/tag/v0.1.0)) | December 2026 |
+| 🔨 0.2 | Manual entry | January 2027 |
+| 📅 0.3 | Read video, mark the hoop and the court | January 2027 |
+| 📅 0.4 | Find players, separate teams | February 2027 |
+| 📅 0.5 | Basket detection | March 2027 |
+| 📅 0.6 | Correction screen, match report, highlight video | April 2027 |
+| 📅 1.0 | Version tried on a club's own video | June 2027 |
 
 **First targets for the video part:** find 90% of the baskets, count at most 1 wrong basket per match, put 95% of the players in the right team. They will be measured on test matches without looking at the score on screen.
 
@@ -237,12 +228,12 @@ Bunun için kaçan şutlar, atış yeri ve atan oyuncu gerekiyor. Bunlar video k
 
 | Sürüm | Ne ekliyor | Planlanan |
 |---|---|---|
-| **0.1** | 3x3 skor kuralları ([yayımlandı](https://github.com/batyou/hoopsense/releases/tag/v0.1.0)) | Aralık 2026 |
-| 0.2 | Elle basket girişi | Ocak 2027 |
-| 0.3 | Video okuma, pota ve sahayı işaretleme | Ocak 2027 |
-| 0.4 | Oyuncuları bulma, takımları ayırma | Şubat 2027 |
-| 0.5 | Basket tespiti | Mart 2027 |
-| 0.6 | Düzeltme ekranı, maç raporu, özet video | Nisan 2027 |
-| 1.0 | Bir kulübün kendi videosuyla denenmiş sürüm | Haziran 2027 |
+| ✅ **0.1** | 3x3 skor kuralları ([yayımlandı](https://github.com/batyou/hoopsense/releases/tag/v0.1.0)) | Aralık 2026 |
+| 🔨 0.2 | Elle basket girişi | Ocak 2027 |
+| 📅 0.3 | Video okuma, pota ve sahayı işaretleme | Ocak 2027 |
+| 📅 0.4 | Oyuncuları bulma, takımları ayırma | Şubat 2027 |
+| 📅 0.5 | Basket tespiti | Mart 2027 |
+| 📅 0.6 | Düzeltme ekranı, maç raporu, özet video | Nisan 2027 |
+| 📅 1.0 | Bir kulübün kendi videosuyla denenmiş sürüm | Haziran 2027 |
 
 Sürüm numaraları [SemVer](https://semver.org/lang/tr/) kurallarına uyuyor (`MAJOR.MINOR.PATCH`): MAJOR uyumu bozan değişiklik, MINOR yeni özellik, PATCH hata düzeltmesi. 1.0'dan önce MINOR sürümler de uyumu bozabilir. Değişiklikler [CHANGELOG.md](CHANGELOG.md) dosyasında, ayrıntılar [uygulama planında](implementation_plan.md) ve [mimari belgesinde](docs/architecture.md).
