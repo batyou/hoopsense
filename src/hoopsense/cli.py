@@ -30,7 +30,9 @@ def score_line(match: Match) -> str:
 
 
 def keep_score(match: Match, clock: Callable[[], float] = time.monotonic) -> None:
-    """Ask for baskets and show the score after each one, until the user types "q".
+    """Ask for baskets and show the score after each one.
+
+    It stops when a team wins or the user types "q".
 
     A line that cannot be read or a basket the match rejects is explained and asked again.
 
@@ -42,7 +44,7 @@ def keep_score(match: Match, clock: Callable[[], float] = time.monotonic) -> Non
     entry = ManualInput()
     start = clock()
     print(score_line(match))
-    while (line := input("> ")).strip().lower() != "q":
+    while not match.is_over and (line := input("> ")).strip().lower() != "q":
         try:
             team, points = parse_basket(line, match)
             entry.add_basket(team, clock() - start, points)
@@ -52,3 +54,5 @@ def keep_score(match: Match, clock: Callable[[], float] = time.monotonic) -> Non
         else:
             print(score_line(match))
     print("Final score:", score_line(match))
+    if match.winner is not None:
+        print("Winner:", match.winner.name)
