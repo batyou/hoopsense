@@ -73,3 +73,23 @@ def test_baskets_are_timed_from_the_start(match, type_lines):
     keep_score(match, clock=lambda: next(times))
 
     assert [event.time_s for event in match.events] == [12.5, 31.0]
+
+
+def test_match_stops_and_shows_the_winner_when_a_team_wins(match, type_lines, capsys):
+    type_lines("h 1", *["a 2"] * 11)  # no "q": the match has to stop by itself
+
+    keep_score(match)
+
+    assert capsys.readouterr().out.splitlines()[-3:] == [
+        "Hawks 1 - 22 Bulls",
+        "Final score: Hawks 1 - 22 Bulls",
+        "Winner: Bulls",
+    ]
+
+
+def test_no_winner_is_shown_when_the_user_quits_early(match, type_lines, capsys):
+    type_lines("h 2", "Q")
+
+    keep_score(match)
+
+    assert "Winner" not in capsys.readouterr().out
