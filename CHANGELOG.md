@@ -6,6 +6,7 @@ Changes that matter to someone using HoopSense are listed here, newest first. Th
 
 ### Added
 
+- Command line tool to keep the score by hand: `python -m hoopsense Hawks Bulls`.
 - `EventSource`, the base class for everything that gives events to a match.
 - `ManualInput`, which keeps baskets entered by hand and sends them to a match in the order they were entered. A jersey number finds the scorer.
 
