@@ -17,7 +17,7 @@ def parse_basket(line: str, match: Match) -> tuple[Team, int]:
     Raises:
         ValueError: If the line is not a side and a whole number.
     """
-    typed = re.fullmatch(r"([ha])\s*(\d+)", line.strip().lower())
+    typed = re.fullmatch(r"([ha])\s*([0-9]+)", line.strip().lower())
     if typed is None:
         raise ValueError('Type the side and the points, for example "h 2" or "a 1".')
     side, points = typed.groups()
@@ -67,6 +67,8 @@ def main(arguments: Sequence[str] | None = None) -> None:
     parser.add_argument("home", help="name of the first team")
     parser.add_argument("away", help="name of the second team")
     names = parser.parse_args(arguments)
+    if names.home.strip().casefold() == names.away.strip().casefold():
+        parser.error("The two teams need different names.")
 
     try:
         # A Team needs a jersey color, but only the video part will use it.
