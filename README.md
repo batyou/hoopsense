@@ -23,7 +23,7 @@ Small clubs often write the score on paper, or do not keep it at all. HoopSense 
 | | What it does | Status |
 |---|---|---|
 | 🧮 **Score rules** | Keeps a 3x3 score, rejects baskets the rules do not allow, ends the match at 21 | ✅ Works |
-| ⌨️ **Manual entry** | Enter baskets from the command line | 🔨 In progress |
+| ⌨️ **Manual entry** | Type baskets while you watch, see the score after each one | ✅ Works |
 | 🎥 **Video score** | Finds players, separates teams by jersey color, detects baskets | 📅 Planned |
 | ❓ **Asks when unsure** | Shows a short clip and asks if the ball went in, so a wrong score does not stay hidden | 📅 Planned |
 | 📊 **Match report** | Score timeline, scoring runs, highlight video | 📅 Planned |
@@ -39,7 +39,24 @@ cd hoopsense
 python -m pip install -e .
 ```
 
-Save this as `example.py` and run it with `python example.py`:
+Keep the score of a match by hand. `h` is the first team, `a` is the second:
+
+```text
+> python -m hoopsense Hawks Bulls
+Type "h 2" when Hawks score 2, "a 1" when Bulls score 1.
+Type "q" to quit.
+Hawks 0 - 0 Bulls
+> h 2
+Hawks 2 - 0 Bulls
+> a 1
+Hawks 2 - 1 Bulls
+> q
+Final score: Hawks 2 - 1 Bulls
+```
+
+The match ends by itself when a team reaches 21. Put a name with a space in quotes: `"Red Foxes"`.
+
+You can also use it from Python. Save this as `example.py` and run it with `python example.py`:
 
 ```python
 from hoopsense.domain import Basket, Match, Team
@@ -147,6 +164,7 @@ On macOS or Linux, use `.venv/bin/python` instead of `.\.venv\Scripts\python.exe
 | Package | Job | Status |
 |---|---|---|
 | `domain` | Match, teams, players and score rules. Depends on no other package. | ✅ |
+| `cli` | Command line tool to keep the score by hand | ✅ |
 | `vision` | Finds players, teams and baskets in the video | 📅 |
 | `review` | Decides unclear shots with the score on screen or the user | 📅 |
 | `reports` | Match report and highlight video | 📅 |
@@ -169,7 +187,7 @@ Küçük kulüpler skoru çoğu zaman kâğıda yazıyor ya da hiç tutmuyor. Ho
 | | Ne yapıyor | Durum |
 |---|---|---|
 | 🧮 **Skor kuralları** | 3x3 skorunu tutar, kurala uymayan basketi reddeder, 21'de maçı bitirir | ✅ Çalışıyor |
-| ⌨️ **Elle giriş** | Basketleri komut satırından girme | 🔨 Yapılıyor |
+| ⌨️ **Elle giriş** | Maçı izlerken basketleri yazarsın, skor her basketten sonra görünür | ✅ Çalışıyor |
 | 🎥 **Videodan skor** | Oyuncuları bulur, takımları forma renginden ayırır, basketi yakalar | 📅 Planlandı |
 | ❓ **Emin değilse sorar** | Kısa klibi gösterip topun girip girmediğini sorar, böylece yanlış skor gizli kalmaz | 📅 Planlandı |
 | 📊 **Maç raporu** | Skor akışı, sayı serileri, özet video | 📅 Planlandı |
@@ -177,7 +195,22 @@ Küçük kulüpler skoru çoğu zaman kâğıda yazıyor ya da hiç tutmuyor. Ho
 
 ### Hızlı başlangıç
 
-[Quick start](#-quick-start) bölümündeki üç komutu çalıştır, örnek kodu `example.py` olarak kaydet ve `python example.py` yaz. Çıktı `2 - 1` olmalı.
+[Quick start](#-quick-start) bölümündeki üç kurulum komutunu çalıştır, sonra skoru elle tut. `h` ilk takım, `a` ikinci takım:
+
+```text
+> python -m hoopsense Hawks Bulls
+Type "h 2" when Hawks score 2, "a 1" when Bulls score 1.
+Type "q" to quit.
+Hawks 0 - 0 Bulls
+> h 2
+Hawks 2 - 0 Bulls
+> a 1
+Hawks 2 - 1 Bulls
+> q
+Final score: Hawks 2 - 1 Bulls
+```
+
+Bir takım 21'e ulaşınca maç kendiliğinden biter. Boşluklu takım adını tırnak içinde yaz: `"Red Foxes"`. Python kodundan kullanmak istersen aynı bölümde kısa bir örnek var.
 
 ### Nasıl çalışacak
 

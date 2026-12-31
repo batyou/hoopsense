@@ -127,6 +127,7 @@ sequenceDiagram
 │   └── architecture.md
 ├── src/
 │   └── hoopsense/
+│       ├── cli.py       elle skor tutma aracı (python -m hoopsense)
 │       ├── domain/      Match, Team, Player, GameEvent, ScoringRule, EventSource, ManualInput
 │       ├── vision/      VideoAnalyzer, PlayerDetector, TeamClassifier, BasketDetector
 │       ├── review/      ScoreboardVerifier, ReviewQueue
