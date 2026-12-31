@@ -1,7 +1,8 @@
 """Command line tool to keep the score of a match by hand."""
 
+import argparse
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 
 from hoopsense.domain import ManualInput, Match, Team
 
@@ -56,3 +57,26 @@ def keep_score(match: Match, clock: Callable[[], float] = time.monotonic) -> Non
     print("Final score:", score_line(match))
     if match.winner is not None:
         print("Winner:", match.winner.name)
+
+
+def main(arguments: Sequence[str] | None = None) -> None:
+    """Start the tool. The arguments are the two team names, taken from the command line."""
+    parser = argparse.ArgumentParser(
+        prog="python -m hoopsense", description="Keep the score of a 3x3 match by hand."
+    )
+    parser.add_argument("home", help="name of the first team")
+    parser.add_argument("away", help="name of the second team")
+    names = parser.parse_args(arguments)
+
+    try:
+        # A Team needs a jersey color, but only the video part will use it.
+        match = Match(Team(names.home, "unknown"), Team(names.away, "unknown"))
+    except ValueError as error:
+        parser.error(str(error))
+
+    print(f'Type "h 2" when {match.home.name} score 2, "a 1" when {match.away.name} score 1.')
+    print('Type "q" to quit.')
+    try:
+        keep_score(match)
+    except (EOFError, KeyboardInterrupt):  # Ctrl+Z or Ctrl+C: do not lose the score
+        print("\nFinal score:", score_line(match))
