@@ -31,7 +31,7 @@ def test_capital_letters_and_any_spacing_are_accepted(line, match):
 
 
 @pytest.mark.parametrize(
-    "line", ["", "h", "2", "hh 2", "x 2", "2 h", "h two", "h -1", "h 1.5", "h 2 1"]
+    "line", ["", "h", "2", "hh 2", "x 2", "2 h", "h two", "h -1", "h 1.5", "h 2 1", "h ٢"]
 )
 def test_line_that_is_not_a_side_and_a_number_is_rejected(line, match):
     with pytest.raises(ValueError, match="Type the side and the points"):
@@ -125,3 +125,12 @@ def test_main_still_shows_the_score_when_it_is_interrupted(stop, monkeypatch, ca
     main(["Hawks", "Bulls"])
 
     assert capsys.readouterr().out.endswith("Final score: Hawks 2 - 0 Bulls\n")
+
+
+@pytest.mark.parametrize("away", ["Hawks", "hawks", " Hawks "])
+def test_main_rejects_two_teams_with_the_same_name(away, capsys):
+    with pytest.raises(SystemExit) as stopped:
+        main(["Hawks", away])
+
+    assert stopped.value.code == 2
+    assert "different names" in capsys.readouterr().err
