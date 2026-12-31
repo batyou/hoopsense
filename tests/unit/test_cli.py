@@ -1,6 +1,6 @@
 import pytest
 
-from hoopsense.cli import keep_score, parse_basket
+from hoopsense.cli import keep_score, main, parse_basket
 from hoopsense.domain import Match, Team
 
 
@@ -93,3 +93,35 @@ def test_no_winner_is_shown_when_the_user_quits_early(match, type_lines, capsys)
     keep_score(match)
 
     assert "Winner" not in capsys.readouterr().out
+
+
+def test_main_uses_the_team_names_from_the_command_line(type_lines, capsys):
+    type_lines("a 2", "q")
+
+    main(["Lions", "Red Foxes"])
+
+    assert "Final score: Lions 0 - 2 Red Foxes" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("arguments", [[], ["Hawks"], ["Hawks", " "]])
+def test_main_stops_with_an_error_when_a_team_name_is_missing(arguments):
+    with pytest.raises(SystemExit) as stopped:
+        main(arguments)
+
+    assert stopped.value.code == 2
+
+
+@pytest.mark.parametrize("stop", [EOFError, KeyboardInterrupt])
+def test_main_still_shows_the_score_when_it_is_interrupted(stop, monkeypatch, capsys):
+    answers = iter(["h 2"])
+
+    def answer(prompt):
+        for line in answers:
+            return line
+        raise stop
+
+    monkeypatch.setattr("builtins.input", answer)
+
+    main(["Hawks", "Bulls"])
+
+    assert capsys.readouterr().out.endswith("Final score: Hawks 2 - 0 Bulls\n")
